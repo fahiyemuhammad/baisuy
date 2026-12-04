@@ -1,0 +1,38 @@
+# Render Blueprint for the Django contact API. Secrets are marked sync: false and must be set in the Render dashboard.
+services:
+  - type: web
+    name: baisuy-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn config.wsgi:application --workers 2 --timeout 30
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: DEBUG
+        value: "False"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_HOSTS
+        sync: false            # e.g. api.yourdomain.com,baisuy-api.onrender.com
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false            # e.g. https://yourdomain.com,https://www.yourdomain.com
+      - key: CONTACT_RECIPIENT_EMAIL
+        sync: false
+      - key: DEFAULT_FROM_EMAIL
+        sync: false
+      - key: EMAIL_HOST
+        sync: false
+      - key: EMAIL_PORT
+        value: "587"
+      - key: EMAIL_HOST_USER
+        sync: false
+      - key: EMAIL_HOST_PASSWORD
+        sync: false
+      - key: EMAIL_USE_TLS
+        value: "True"
+      - key: CONTACT_RATE_LIMIT
+        value: "5"
+      - key: TRUSTED_PROXY_COUNT
+        value: "1"
