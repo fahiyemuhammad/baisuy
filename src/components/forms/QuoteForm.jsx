@@ -89,7 +89,7 @@ export default function QuoteForm({ defaultService = '' }) {
   })
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid gap-5 sm:grid-cols-2">
+    <form onSubmit={onSubmit} noValidate className="grid gap-4 sm:grid-cols-2 sm:gap-5">
       <AnimatePresence mode="wait">
         {(status === 'success' || status === 'error') && message && (
           <motion.p
@@ -130,7 +130,7 @@ export default function QuoteForm({ defaultService = '' }) {
           {serviceOptions.map((o) => (
             <label key={o.value} className="cursor-pointer">
               <input type="radio" name="service" value={o.value} checked={form.service === o.value} onChange={update} className="peer sr-only" />
-              <span className="inline-block rounded-full border border-line bg-ivory px-4 py-2 text-sm text-ink/75 transition-all duration-300 hover:border-gold/60 peer-checked:border-ink peer-checked:bg-ink peer-checked:text-gold-light peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gold">
+              <span className="inline-block rounded-full border border-line bg-ivory px-3.5 py-2 text-[0.82rem] sm:px-4 sm:text-sm text-ink/75 transition-all duration-300 hover:border-gold/60 peer-checked:border-ink peer-checked:bg-ink peer-checked:text-gold-light peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gold">
                 {o.label}
               </span>
             </label>
@@ -148,12 +148,12 @@ export default function QuoteForm({ defaultService = '' }) {
       {/* Honeypot: hidden from people, often filled in by bots. */}
       <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" checked={!!form.botcheck} onChange={(e) => setForm((f) => ({ ...f, botcheck: e.target.checked ? 'on' : '' }))} />
 
-      <div className="flex flex-col items-start gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col-reverse items-stretch gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-stone">We reply to every enquiry. Your details are only used to respond to you.</p>
         <button
           type="submit"
           disabled={status === 'sending'}
-          className="group inline-flex shrink-0 items-center gap-3 whitespace-nowrap rounded-full bg-ink px-8 py-4 text-[0.82rem] font-semibold uppercase tracking-[0.16em] text-gold-light shadow-[0_14px_30px_-14px_rgba(20,18,14,0.6)] hover:bg-charcoal transition-all duration-500 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"
+          className="group inline-flex w-full shrink-0 items-center justify-center gap-3 whitespace-nowrap rounded-full sm:w-auto bg-ink px-8 py-4 text-[0.82rem] font-semibold uppercase tracking-[0.16em] text-gold-light shadow-[0_14px_30px_-14px_rgba(20,18,14,0.6)] hover:bg-charcoal transition-all duration-500 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {status === 'sending' ? 'Sending' : 'Send enquiry'}
           {status === 'sending' ? <LoaderCircle className="size-4 animate-spin" /> : <Send className="size-4 transition-transform group-hover:translate-x-0.5" />}

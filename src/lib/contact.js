@@ -27,7 +27,6 @@ export async function sendEnquiry(form, serviceLabel) {
 }
 export async function sendenquiry(form, servicelabel){
  const res = await fetch('https://api.web3forms.com/submit', {
-
  })
 }
 

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { company } from '../../data/company.js'
@@ -9,16 +10,29 @@ const icon = (
 )
 
 const cls =
-  'group fixed bottom-6 right-6 z-40 grid size-15 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_12px_30px_-8px_rgba(37,211,102,0.6)] transition-transform duration-300 hover:scale-110'
+  'group fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 grid size-13 place-items-center sm:bottom-6 sm:right-6 sm:size-15 rounded-full bg-[#25D366] text-white shadow-[0_12px_30px_-8px_rgba(37,211,102,0.6)] transition-[transform,opacity] duration-500 hover:scale-110'
 
 // Until a WhatsApp number is set in data/company.js, the button leads to the Contact page.
 export default function WhatsAppButton() {
+  // On phones and tablets the button waits until the visitor scrolls, so it never covers the hero buttons.
+  const [shown, setShown] = useState(false)
+  useEffect(() => {
+    const update = () => setShown(window.scrollY > 240 || window.innerWidth >= 1024)
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
+  const state = shown ? '' : ' pointer-events-none translate-y-6 opacity-0'
   const label = company.whatsappHref ? 'Chat with us on WhatsApp' : 'Contact us'
   const inner = (
     <>
       <span aria-hidden="true" className="absolute inset-0 animate-ping rounded-full bg-[#25D366] opacity-25 [animation-duration:2.5s]" />
       <span className="relative">{icon}</span>
-      <span className="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-full bg-ink px-4 py-2 text-xs font-semibold text-ivory opacity-0 shadow-lg transition-opacity group-hover:opacity-100">
+      <span className="pointer-events-none absolute right-full mr-3 hidden whitespace-nowrap [@media(hover:hover)]:block rounded-full bg-ink px-4 py-2 text-xs font-semibold text-ivory opacity-0 shadow-lg transition-opacity group-hover:opacity-100">
         {label}
       </span>
     </>
@@ -26,9 +40,9 @@ export default function WhatsAppButton() {
   return (
     <motion.div initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 1.2, type: 'spring', stiffness: 260, damping: 18 }}>
       {company.whatsappHref ? (
-        <a href={company.whatsappHref} target="_blank" rel="noopener noreferrer" className={cls} aria-label={label}>{inner}</a>
+        <a href={company.whatsappHref} target="_blank" rel="noopener noreferrer" className={cls + state} aria-label={label} tabIndex={shown ? undefined : -1}>{inner}</a>
       ) : (
-        <Link to="/contact" className={cls} aria-label={label}>{inner}</Link>
+        <Link to="/contact" className={cls + state} aria-label={label} tabIndex={shown ? undefined : -1}>{inner}</Link>
       )}
     </motion.div>
   )

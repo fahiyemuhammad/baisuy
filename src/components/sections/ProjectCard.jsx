@@ -22,9 +22,9 @@ export default function ProjectCard({ project }) {
           {status && <span className="rounded-full bg-ink px-3 py-1 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-gold-light">{status}</span>}
         </div>
       </div>
-      <div className="flex flex-1 flex-col pt-6">
+      <div className="flex flex-1 flex-col pt-5 sm:pt-6">
         {placeholder && <div className="mb-3"><PlaceholderTag /></div>}
-        <h3 className="text-3xl text-ink">{name}</h3>
+        <h3 className="text-2xl text-ink sm:text-3xl">{name}</h3>
         <p className="mt-2 flex items-center gap-1.5 text-sm text-gold-text">
           <MapPin className="size-3.5" aria-hidden="true" /> {location}
         </p>

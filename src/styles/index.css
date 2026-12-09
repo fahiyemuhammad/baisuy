@@ -47,6 +47,8 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
+    /* safety net: nothing decorative may cause sideways scrolling on phones */
+    overflow-x: clip;
     font-family: var(--font-sans);
     color: var(--color-charcoal);
     background: var(--color-ivory);
@@ -89,6 +91,49 @@
   /* The supplied logo is a light gold made for black; deepen it so it reads on ivory */
   .logo-on-light { filter: brightness(0.74) saturate(1.3) contrast(1.15); }
 
+  /* Vertical rhythm for page sections: tighter on phones, roomy on desktop */
+  .section-y { padding-block: clamp(3.5rem, 9vw, 8rem); }
+  .section-y-lg { padding-block: clamp(3.75rem, 10vw, 9rem); }
+
+  /* Horizontal swipe row on small screens that becomes a grid from lg up.
+     Cards peek in from the edge so it is obvious there is more to swipe. */
+  .swipe-row {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+    margin-inline: calc(-1 * clamp(1.25rem, 4vw, 3.5rem));
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+    /* room for card shadows and hover lift, which a scroll box would otherwise clip */
+    padding-block: 0.5rem 2.25rem;
+    margin-block: -0.5rem -1.5rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .swipe-row::-webkit-scrollbar { display: none; }
+  .swipe-row > * > * { height: 100%; }
+  .swipe-row > * {
+    flex: 0 0 min(82%, 22rem);
+    scroll-snap-align: start;
+  }
+  @media (min-width: 40rem) {
+    .swipe-row > * { flex-basis: calc((100% - 1.25rem) / 2.15); max-width: none; }
+  }
+  @media (min-width: 64rem) {
+    .swipe-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 2rem;
+      row-gap: 3.5rem;
+      overflow: visible;
+      margin-inline: 0;
+      margin-block: 0;
+      padding-inline: 0;
+      padding-block: 0;
+    }
+  }
+
   /* Soft card shadow for the light theme */
   .shadow-soft { box-shadow: 0 1px 2px rgba(20, 18, 14, 0.04), 0 24px 48px -28px rgba(20, 18, 14, 0.22); }
 
@@ -101,6 +146,10 @@
     font-weight: 600;
     letter-spacing: 0.28em;
     text-transform: uppercase;
+  }
+  @media (max-width: 39.99rem) {
+    .eyebrow { gap: 0.6rem; font-size: 0.68rem; letter-spacing: 0.22em; }
+    .eyebrow::before { width: 1.5rem; }
   }
   .eyebrow::before {
     content: "";
