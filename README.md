@@ -1,4 +1,4 @@
-# Baisuy Properties .
+# Baisuy Properties Website.
 React 19 + Vite + React Router + Tailwind CSS 4 + Motion. **No backend**: the quote form posts to Web3Forms (or opens the visitor's email app if no key is set).
 
 ```
